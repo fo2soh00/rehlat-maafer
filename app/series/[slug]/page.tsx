@@ -62,25 +62,28 @@ export default function SeriesPage({ params }: Props) {
   const description = seriesDescription(params.slug)
 
   return (
-    <div className="wrap">
-      <p className="page-kicker">سلسلة</p>
-      <h1 className="page-title">{entry.title}</h1>
-      <div className="title-rule" />
+    <div>
+      <header className="page-head dark">
+        <div className="w">
+          <p className="page-kicker">سلسلة</p>
+          <h1 className="page-title">{entry.title}</h1>
 
-      {description && <p className="series-lede">{description}</p>}
+          {description && <p className="series-lede">{description}</p>}
 
-      <div className="series-meter">
-        <SeriesTrack total={entry.total} episodes={episodes} />
-        <span className="series-count">
-          {arabicDigits(episodes.length)} / {arabicDigits(entry.total)}
-        </span>
-      </div>
+          <div className="series-meter">
+            <SeriesTrack total={entry.total} episodes={episodes} />
+            <span className="series-count">
+              {arabicDigits(episodes.length)} / {arabicDigits(entry.total)}
+            </span>
+          </div>
+        </div>
+      </header>
 
       <ol className="ep-list">
         {episodes.map(ep => (
-          <li key={ep.slug} className="ep">
+          <li key={ep.slug} className="ep rv">
             <Link href={`/articles/${ep.slug}/`} className="ep-link">
-              <span className="ep-num">{arabicDigits(ep.meta.episode as number)}</span>
+              <span className="ep-num">EP {String(ep.meta.episode as number).padStart(2, '0')}</span>
               <span className="ep-body">
                 <span className="ep-title">{ep.meta.title}</span>
                 {ep.meta.subtitle && <span className="ep-sub">{ep.meta.subtitle}</span>}

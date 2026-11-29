@@ -30,6 +30,7 @@ collections:
       - { label: "مدة القراءة", name: "readTime", widget: "string", hint: "مثال: ٦ دقايق" }
       - { label: "المقتطف", name: "excerpt", widget: "text" }
       - { label: "صورة المقال (اختياري)", name: "cover", widget: "image", required: false, hint: "تظهر فوق النص. سيبها فاضية لو مش عايز صورة." }
+      - { label: "أيقونة الغلاف", name: "icon", widget: "select", required: false, options: ["exec", "culture", "dna", "cash", "axes", "layers", "window", "start", "outputs", "alone", "leave", "bubble", "hire", "bias", "target", "bubbleq", "deeper", "decide"], hint: "اختياري. لو فاضية بتتحدد تلقائياً من المقال أو المحور." }
       - label: "صور المقال (كاروسيل)"
         name: "gallery"
         widget: "list"

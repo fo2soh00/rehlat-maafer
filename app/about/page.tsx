@@ -43,17 +43,20 @@ export default function About() {
   }
 
   return (
-    <div className="wrap">
+    <div>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(personLd) }}
       />
 
-      <p className="page-kicker">{meta.kicker}</p>
-      <h1 className="page-title">{meta.title}</h1>
-      <div className="title-rule" />
+      <header className="page-head dark">
+        <div className="w">
+          <p className="page-kicker">{meta.kicker}</p>
+          <h1 className="page-title">{meta.title}</h1>
+        </div>
+      </header>
 
-      <div className="about">
+      <div className="w about-body"><div className="about">
         <div className="portrait">
           <div className="frame">
             <div className="photo">
@@ -76,7 +79,7 @@ export default function About() {
             </div>
           </div>
         </div>
-      </div>
+      </div></div>
     </div>
   )
 }

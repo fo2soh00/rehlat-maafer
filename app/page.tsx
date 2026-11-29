@@ -6,7 +6,32 @@ import { BLOG_CONFIG } from '@/lib/config'
 import { arabicDigits } from '@/lib/format'
 import HomeFilter from '@/components/HomeFilter'
 import Scroller   from '@/components/Scroller'
+import HeroGears  from '@/components/HeroGears'
 import { Featured, Tile, ScrollCard, TextRow, Breaker } from '@/components/HomeCards'
+
+/** «Growth That Holds» → word-by-word reveal, last word in teal italic. The config string is not changed. */
+function HeroName({ text }: { text: string }) {
+  const words = text.split(/\s+/).filter(Boolean)
+  return (
+    <bdi dir="ltr">
+      {words.map((w, i) => {
+        const inner = <span className="wd"><span style={{ ['--i' as string]: i } as React.CSSProperties}>{w}</span></span>
+        return (
+          <span key={i}>
+            {i > 0 && ' '}
+            {i === words.length - 1 ? <em>{inner}</em> : inner}
+          </span>
+        )
+      })}
+    </bdi>
+  )
+}
+
+/** «بناء · قيادة · ذكاء اصطناعي» with the separators in gold. */
+function Tagline({ text }: { text: string }) {
+  const parts = text.split('·').map(p => p.trim())
+  return <>{parts.map((p, i) => <span key={i}>{i > 0 && <span className="sp" aria-hidden="true">·</span>}{p}</span>)}</>
+}
 
 const SERIES_KEY = 'ai-application'
 
@@ -61,10 +86,15 @@ export default function Home() {
 
   return (
     <div className="home" id="home">
-      <header className="w home-hero">
-        <h1><bdi dir="ltr">{BLOG_CONFIG.blogName}</bdi></h1>
-        <p>{BLOG_CONFIG.tagline}</p>
-      </header>
+      <section className="home-hero dark">
+        <div className="w hero-in">
+          <div>
+            <h1><HeroName text={BLOG_CONFIG.blogName} /></h1>
+            <p className="tagline"><Tagline text={BLOG_CONFIG.tagline} /></p>
+          </div>
+          <HeroGears />
+        </div>
+      </section>
 
       <HomeFilter options={options} scope="#home" />
 
@@ -73,8 +103,8 @@ export default function Home() {
       )}
 
       {episodes.length > 0 && (
-        <section className="scroller" data-fsec aria-label={series.title}>
-          <Scroller label={`سلسلة · ${arabicDigits(episodes.length)} حلقات`} title={series.title} titleLtr>
+        <section className="scroller dark" id="series" data-fsec aria-label={series.title}>
+          <Scroller label={`سلسلة · ${arabicDigits(episodes.length)} حلقات`} title={series.title} progress>
             {episodes.map(e => <ScrollCard key={e.slug} a={e} />)}
           </Scroller>
         </section>
@@ -82,7 +112,7 @@ export default function Home() {
 
       {grid1.length > 0 && (
         <section className="w sec" data-fsec>
-          <span className="lab">مقالات</span>
+          <span className="lab rv">مقالات</span>
           <div className="grid2">{grid1.map(a => <Tile key={a.slug} a={a} />)}</div>
         </section>
       )}
@@ -91,13 +121,13 @@ export default function Home() {
 
       {rows.length > 0 && (
         <section className="w sec" data-fsec>
-          <span className="lab">المزيد</span>
+          <span className="lab rv">المزيد</span>
           {rows.map(a => <TextRow key={a.slug} a={a} />)}
         </section>
       )}
 
       {scrollerTag && pillarItems.length > 0 && (
-        <section className="scroller" data-fsec aria-label={scrollerTag.name}>
+        <section className="scroller mist" data-fsec aria-label={scrollerTag.name}>
           <Scroller label={scrollerTag.name} title={scrollerTag.blurb || scrollerTag.name}>
             {pillarItems.map(a => <ScrollCard key={a.slug} a={a} />)}
           </Scroller>
@@ -110,7 +140,7 @@ export default function Home() {
         </section>
       )}
 
-      <div className="w"><Link className="allbtn" href="/articles/">كل المقالات ←</Link></div>
+      <div className="w all-wrap"><Link className="allbtn" href="/articles/">كل المقالات ←</Link></div>
     </div>
   )
 }

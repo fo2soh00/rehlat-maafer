@@ -1,36 +1,37 @@
 import type { Metadata } from 'next'
-import { Cairo, Rakkas, DM_Serif_Display } from 'next/font/google'
+import { Readex_Pro, DM_Serif_Display, Manrope } from 'next/font/google'
 import Script from 'next/script'
 import './globals.css'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
+import Reveal from '@/components/Reveal'
 import { BLOG_CONFIG } from '@/lib/config'
 
 const SITE_TITLE = `${BLOG_CONFIG.blogName} — ${BLOG_CONFIG.siteTitle}`
 
 // Self-hosted at build time by next/font — no runtime request to Google.
-const cairo = Cairo({
+// Readex Pro carries all Arabic text (titles 700, body 400, lede 500).
+const readex = Readex_Pro({
   subsets:  ['arabic', 'latin'],
-  // 500 is required by Part E (.art-head .sub and the article lede). Cairo is
-  // emitted as discrete static weights, so without it the browser synthesises
-  // a fake medium instead of loading Cairo Medium.
-  weight:   ['400', '500', '600', '700'],
-  variable: '--font-cairo',
+  weight:   'variable',
+  variable: '--font-readex',
   display:  'swap',
 })
 
-const rakkas = Rakkas({
-  subsets:  ['arabic', 'latin'],
-  weight:   '400',
-  variable: '--font-rakkas',
-  display:  'swap',
-})
-
-// Latin brand name only (topbar, home hero, cover signature).
+// Latin brand name only (topbar, home hero).
 const dmSerif = DM_Serif_Display({
   subsets:  ['latin'],
   weight:   '400',
+  style:    ['normal', 'italic'],
   variable: '--font-brand',
+  display:  'swap',
+})
+
+// Latin UI bits: EP chip, numbers.
+const manrope = Manrope({
+  subsets:  ['latin'],
+  weight:   'variable',
+  variable: '--font-manrope',
   display:  'swap',
 })
 
@@ -61,9 +62,12 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="ar" dir="rtl" className={`${cairo.variable} ${rakkas.variable} ${dmSerif.variable}`}>
+    <html lang="ar" dir="rtl" className={`${readex.variable} ${dmSerif.variable} ${manrope.variable}`} suppressHydrationWarning>
       <head>
         <link rel="alternate" type="application/rss+xml" title={SITE_TITLE} href="/feed.xml" />
+        {/* Hidden-until-revealed states apply only once JS runs, so the static
+            export never ships invisible text. */}
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
       </head>
       <body>
         <noscript>
@@ -85,6 +89,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <Header />
         <main id="content">{children}</main>
         <Footer />
+        <Reveal />
       </body>
     </html>
   )

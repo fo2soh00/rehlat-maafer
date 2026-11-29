@@ -91,12 +91,11 @@ Defined in two places:
 | `tailwind.config.js` | Color names (`text-accent`, `bg-bg`, etc.) |
 | `app/globals.css` | CSS variables + article body styles |
 
-The palette:
-- **#F3EDE0** — warm cream (background)
-- **#1C1208** — deep brown-black (main text)
-- **#B8401A** — burnt sienna (accent, links, tags)
-- **Amiri** — headlines, pull quotes (serif, literary)
-- **Cairo** — body text, labels, meta (clean sans)
+The palette (Gear Up theme):
+- **#070909** black — header, hero, footer, covers · **#FFFFFF** white — page background
+- **#0E7C6F** teal — links and accents on white · **#2DBBA6** teal-bright — accents on black
+- **#C9A86A** gold / **#8A6A2F** gold-deep — dots, EP chips, the outline button
+- **Readex Pro** — all Arabic text · **DM Serif Display** — the Latin brand name · **Manrope** — Latin UI bits
 
 ---
 

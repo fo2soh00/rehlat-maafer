@@ -86,6 +86,7 @@ export interface ArticleMeta {
   pinned?:  boolean  // when true, floats to top of home list regardless of date
   series?:  string   // series key, e.g. "ai-application" — see lib/series.ts
   episode?: number   // 0-based episode number within that series
+  icon?:    string   // optional cover icon key (lib/icons.tsx); empty = slug map, then pillar
 }
 
 export interface ArticleListItem {

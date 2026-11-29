@@ -57,16 +57,18 @@ export default function TagPage({ params }: Props) {
   const articles = getArticlesByTag(tag.name)
 
   return (
-    <div className="shell">
-      <div className="tag-head">
-        <h1 className="page-title">{tag.name}</h1>
-        <p className="tag-count">{countLabel(articles.length)}</p>
-        <div className="title-rule" />
-      </div>
+    <div className="home">
+      <header className="page-head dark">
+        <div className="w">
+          <h1 className="page-title">{tag.name}</h1>
+          <p className="page-sub">{countLabel(articles.length)}</p>
+          <FilterRow active={tag.slug} />
+        </div>
+      </header>
 
-      <FilterRow active={tag.slug} />
-
-      <div className="home"><div className="grid2 tag-grid">{articles.map(a => <Tile key={a.slug} a={a} />)}</div></div>
+      <section className="w sec">
+        <div className="grid2">{articles.map(a => <Tile key={a.slug} a={a} />)}</div>
+      </section>
     </div>
   )
 }

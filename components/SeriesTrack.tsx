@@ -12,8 +12,8 @@ interface Props {
 }
 
 /**
- * `total` dots in a row. Published = mustard, the newest published = orange
- * and wider, unpublished = sky tint. Published dots link to their episode.
+ * `total` dots in a row. Published = teal, the newest published = gold and
+ * wider, unpublished = a dim hairline. Published dots link to their episode.
  */
 export default function SeriesTrack({ total, episodes, currentSlug }: Props) {
   const byEpisode = new Map(episodes.map(e => [e.meta.episode as number, e]))

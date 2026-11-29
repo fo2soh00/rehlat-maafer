@@ -9,19 +9,19 @@ interface Props {
 }
 
 /**
- * A tag chip. Links to its tag page when the tag is in the registry; falls
- * back to plain text (and a build-time warning) when it is not, so a stray
- * tag never produces a link to a page that does not exist.
+ * A tag chip with its pillar dot. Links to its tag page when the tag is in
+ * the registry; falls back to plain text (and a build-time warning) when it
+ * is not, so a stray tag never produces a link to a page that does not exist.
  */
 export default function TagChip({ tag, slug }: Props) {
   const known = tagByName(tag)
 
   if (!known) {
     if (slug) warnUnknownTag(tag, slug)
-    return <span className="chip">{tag}</span>
+    return <span className="chip"><i aria-hidden="true" />{tag}</span>
   }
 
   return (
-    <Link href={`/tag/${known.slug}/`} className="chip">{tag}</Link>
+    <Link href={`/tag/${known.slug}/`} className="chip"><i className={`d-${known.slug}`} aria-hidden="true" />{tag}</Link>
   )
 }

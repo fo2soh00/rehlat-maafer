@@ -16,10 +16,12 @@ export default function AllArticles() {
   const all = getAllArticles()
   return (
     <div className="home">
-      <header className="w list-head">
-        <h1>كل المقالات</h1>
-        <p>{arabicDigits(all.length)} {all.length <= 10 ? 'مقالات' : 'مقالاً'}</p>
-        <FilterRow active="all" />
+      <header className="page-head dark">
+        <div className="w">
+          <h1 className="page-title">كل المقالات</h1>
+          <p className="page-sub">{arabicDigits(all.length)} {all.length <= 10 ? 'مقالات' : 'مقالاً'}</p>
+          <FilterRow active="all" />
+        </div>
       </header>
       <section className="w sec">
         <div className="grid2">{all.map(a => <Tile key={a.slug} a={a} />)}</div>

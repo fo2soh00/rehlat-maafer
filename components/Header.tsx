@@ -11,7 +11,7 @@ export default function Header() {
   const onArticles = !onAbout && !onSeries
 
   return (
-    <div className="topbar">
+    <header className="topbar">
       <div className="inner">
         <Link href="/" className="brand">
           <span className="dot" />
@@ -23,6 +23,6 @@ export default function Header() {
           <Link href="/about" className={onAbout ? 'active' : ''}>عني</Link>
         </nav>
       </div>
-    </div>
+    </header>
   )
 }

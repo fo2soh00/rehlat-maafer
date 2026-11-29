@@ -1,5 +1,8 @@
 'use client'
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
+
+// useLayoutEffect warns during the static render; it only matters in the browser.
+const useIsoLayout = typeof window === 'undefined' ? useEffect : useLayoutEffect
 
 export interface FilterOption {
   key:   string   // 'all' or a tag slug
@@ -21,16 +24,44 @@ interface Props {
  * items across the whole page and hides any section left empty. The choice is
  * mirrored in `?t=<slug>` so a filtered home can be shared; with JS off the
  * page simply shows everything (the /tag/<slug>/ pages still exist).
+ * A black pill slides to the active chip; items that come back fade in.
  */
 export default function HomeFilter({ options, scope }: Props) {
   const [active, setActive] = useState('all')
   const anchor = useRef<HTMLDivElement>(null)
+  const row    = useRef<HTMLDivElement>(null)
+  const ind    = useRef<HTMLSpanElement>(null)
+
+  const moveInd = useCallback(() => {
+    const r = row.current, i = ind.current
+    const b = r?.querySelector<HTMLElement>('.hf-b[aria-pressed="true"]')
+    if (!r || !i || !b) return
+    i.style.width = `${b.offsetWidth}px`
+    i.style.left  = `${b.offsetLeft}px`
+    r.classList.add('has-ind')
+  }, [])
+
+  useIsoLayout(() => { moveInd() }, [active, moveInd])
+
+  useEffect(() => {
+    // Fonts swap in after first paint and change chip widths.
+    document.fonts?.ready.then(() => { moveInd(); ind.current?.classList.add('ready') })
+    window.addEventListener('resize', moveInd)
+    return () => window.removeEventListener('resize', moveInd)
+  }, [moveInd])
 
   const apply = (key: string) => {
     const root = document.querySelector(scope)
     if (!root) return
     root.querySelectorAll<HTMLElement>('[data-t]').forEach(el => {
-      el.classList.toggle('is-gone', key !== 'all' && el.dataset.t !== key)
+      const gone = key !== 'all' && el.dataset.t !== key
+      el.classList.toggle('is-gone', gone)
+      if (!gone) {
+        // Restart the fade/scale-in, and count it as revealed.
+        el.classList.remove('enter')
+        void el.offsetWidth
+        el.classList.add('enter', 'in')
+      }
     })
     root.querySelectorAll<HTMLElement>('[data-fsec]').forEach(sec => {
       const items = Array.from(sec.querySelectorAll<HTMLElement>('[data-t]'))
@@ -79,15 +110,17 @@ export default function HomeFilter({ options, scope }: Props) {
     <>
       <div ref={anchor} aria-hidden="true" />
       <div className="hf" role="group" aria-label="تصفية حسب المحور">
-        <div className="hf-in">
+        <div className="hf-in" ref={row}>
+          <span className="hf-ind" ref={ind} aria-hidden="true" />
           {options.map(o => (
             <button
               key={o.key}
               type="button"
-              className={`hf-b${o.key !== 'all' ? ` hf-${o.key}` : ''}`}
+              className="hf-b"
               aria-pressed={active === o.key}
               onClick={() => choose(o.key)}
             >
+              {o.key !== 'all' && <span className="gd" style={{ background: `var(--dot-${o.key})` }} aria-hidden="true" />}
               {o.label} <em>{o.count}</em>
             </button>
           ))}

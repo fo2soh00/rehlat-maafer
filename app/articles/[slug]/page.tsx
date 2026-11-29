@@ -1,14 +1,15 @@
 import fs   from 'fs'
 import path from 'path'
 import Link from 'next/link'
-import { getArticleBySlug, getAllSlugs, isoDate, getSeriesEpisodes, imageDimensions, firstBodyImage } from '@/lib/articles'
+import { getArticleBySlug, getAllSlugs, isoDate, getSeriesEpisodes, imageDimensions } from '@/lib/articles'
 import { SERIES, type SeriesKey } from '@/lib/series'
 import { arabicDigits, formatReadTime } from '@/lib/format'
 import SeriesTrack from '@/components/SeriesTrack'
 import ArticleEnd  from '@/components/ArticleEnd'
 import TagChip     from '@/components/TagChip'
 import Gallery from '@/components/Gallery'
-import Cover   from '@/components/Cover'
+import ReadBar from '@/components/ReadBar'
+import { TopicIcon, iconFor } from '@/lib/icons'
 import { BLOG_CONFIG } from '@/lib/config'
 import type { Metadata } from 'next'
 
@@ -97,43 +98,54 @@ export default async function ArticlePage({ params }: Props) {
   }))
 
   return (
-    <article className="reading">
+    <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleLd) }}
       />
+      <ReadBar />
 
-      <Link href="/" className="back">
-        <span>→</span><span>كل المقالات</span>
-      </Link>
+      <header className="art-head dark">
+        <div className="w art-head-in">
+          <div>
+            <Link href="/" className="back fade">
+              <span>→</span><span>كل المقالات</span>
+            </Link>
 
-      {seriesEntry && (
-        <div className="series-bar">
-          <Link href={`/series/${seriesKey}/`} className="series-bar-title">
-            {seriesEntry.title}
-          </Link>
-          <SeriesTrack total={seriesEntry.total} episodes={episodes} currentSlug={slug} />
-          <span className="series-bar-count">
-            الحلقة {arabicDigits(meta.episode as number)} من {arabicDigits(seriesEntry.total)}
-          </span>
+            {seriesEntry && (
+              <div className="series-bar fade">
+                <Link href={`/series/${seriesKey}/`} className="series-bar-title">
+                  {seriesEntry.title}
+                </Link>
+                <SeriesTrack total={seriesEntry.total} episodes={episodes} currentSlug={slug} />
+                <span className="series-bar-count">
+                  الحلقة {arabicDigits(meta.episode as number)} من {arabicDigits(seriesEntry.total)}
+                </span>
+              </div>
+            )}
+
+            <div className="fade" style={{ ['--d' as string]: '.05s' } as React.CSSProperties}>
+              <TagChip tag={meta.tag} slug={slug} />
+            </div>
+            <h1 className="fade" style={{ ['--d' as string]: '.12s' } as React.CSSProperties}>{meta.title}</h1>
+            {meta.subtitle && <p className="sub fade" style={{ ['--d' as string]: '.25s' } as React.CSSProperties}>{meta.subtitle}</p>}
+            <div className="meta fade" style={{ ['--d' as string]: '.4s' } as React.CSSProperties}>
+              <span className="date">{meta.date_ar}</span>
+              {meta.readTime && (
+                <>
+                  <span className="sep">·</span>
+                  <span className="date">{formatReadTime(meta.readTime)} للقراءة</span>
+                </>
+              )}
+            </div>
+          </div>
+          <div className="art-ico rv">
+            <TopicIcon name={iconFor(slug, meta.tag, meta.icon)} />
+          </div>
         </div>
-      )}
-
-      <header className="art-head">
-        <div className="meta">
-          <TagChip tag={meta.tag} slug={slug} />
-          <span className="date">{meta.date_ar}</span>
-          {meta.readTime && (
-            <>
-              <span className="dot" />
-              <span className="date">{formatReadTime(meta.readTime)} للقراءة</span>
-            </>
-          )}
-        </div>
-        <h1>{meta.title}</h1>
-        {meta.subtitle && <p className="sub">{meta.subtitle}</p>}
       </header>
 
+    <article className="reading">
       {meta.cover && (
         <img
           className="art-cover"
@@ -145,13 +157,6 @@ export default async function ArticlePage({ params }: Props) {
           fetchPriority="high"
           decoding="async"
         />
-      )}
-
-      {/* No cover image → the designed cover, so every article opens with art. */}
-      {!meta.cover && (
-        <div className="art-cv">
-          <Cover slug={slug} title={meta.title} tag={meta.tag} episode={meta.episode} size="xl" as="p" photo={firstBodyImage(contentHtml)} />
-        </div>
       )}
 
       {gallery && gallery.length > 0 && (
@@ -171,5 +176,6 @@ export default async function ArticlePage({ params }: Props) {
         <span>→</span><span>عودة للمقالات</span>
       </Link>
     </article>
+    </>
   )
 }
