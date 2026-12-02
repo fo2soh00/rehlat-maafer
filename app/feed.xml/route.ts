@@ -1,5 +1,5 @@
 import { getAllArticles, rfc822Date } from '@/lib/articles'
-import { BLOG_CONFIG } from '@/lib/config'
+import { BLOG_CONFIG, SITE_TITLE } from '@/lib/config'
 
 // Static export: this route is rendered once at build time into out/feed.xml.
 export const dynamic = 'force-static'
@@ -31,7 +31,7 @@ export async function GET() {
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0">
   <channel>
-    <title>${esc(`${BLOG_CONFIG.blogName} — ${BLOG_CONFIG.siteTitle}`)}</title>
+    <title>${esc(SITE_TITLE)}</title>
     <link>${base}/</link>
     <description>${esc(BLOG_CONFIG.tagline)}</description>
     <language>ar</language>

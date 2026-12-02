@@ -87,6 +87,7 @@ export interface ArticleMeta {
   series?:  string   // series key, e.g. "ai-application" — see lib/series.ts
   episode?: number   // 0-based episode number within that series
   icon?:    string   // optional cover icon key (lib/icons.tsx); empty = slug map, then pillar
+  quote?:   string   // optional one-line quote; the home hero shows one, picked per build
 }
 
 export interface ArticleListItem {
@@ -114,6 +115,7 @@ export function firstBodyImage(body: string): string | undefined {
 }
 
 export function listPhoto(meta: ArticleMeta, body: string): string | undefined {
+  if (meta.series) return undefined   // series episodes always get the tile cover (old blue covers retired)
   if (meta.cover && !OFF_LIMITS.test(meta.cover)) return meta.cover
   if (meta.cover) return undefined   // a Greenola cover means: designed cover, not a body image
   return firstBodyImage(body)

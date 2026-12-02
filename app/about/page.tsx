@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     type:        'profile',
     locale:      'ar_SA',
     url:         '/about/',
-    siteName:    BLOG_CONFIG.blogName,
+    siteName:    BLOG_CONFIG.siteTitle,
     title:       `${TITLE} — ${BLOG_CONFIG.siteTitle}`,
     description: BLOG_CONFIG.authorBio,
     images:      [{ url: '/og/default.jpg', width: 1200, height: 630 }],

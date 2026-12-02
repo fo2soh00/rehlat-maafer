@@ -42,7 +42,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       type:     'website',
       locale:   'ar_SA',
       url,
-      siteName: BLOG_CONFIG.blogName,
+      siteName: BLOG_CONFIG.siteTitle,
       title:    entry.title,
       description,
       images:   [{ url: '/og/default.jpg', width: 1200, height: 630 }],

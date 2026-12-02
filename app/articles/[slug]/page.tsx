@@ -40,7 +40,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const image = shareImage(slug, meta.cover)
 
   return {
-    // The layout template appends « — مصطفى فؤاد ».
+    // The layout template appends « · مصطفى فؤاد ».
     title:       meta.title,
     description: meta.excerpt,
     alternates:  { canonical: url },
@@ -48,7 +48,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       type:          'article',
       locale:        'ar_SA',
       url,
-      siteName:      BLOG_CONFIG.blogName,
+      siteName:      BLOG_CONFIG.siteTitle,
       title:         meta.title,
       description:   meta.excerpt,
       publishedTime: isoDate(meta.date),
@@ -91,7 +91,9 @@ export default async function ArticlePage({ params }: Props) {
   const episodes    = seriesEntry ? getSeriesEpisodes(seriesKey!) : []
 
   // Reserve the box for the cover and every carousel slide before they load.
-  const coverDim = meta.cover ? imageDimensions(meta.cover) : null
+  // Series episodes no longer show their old (blue) cover images; in-body images are untouched.
+  const pageCover = meta.series ? undefined : meta.cover
+  const coverDim = pageCover ? imageDimensions(pageCover) : null
   const gallery  = meta.gallery?.map(item => ({
     ...item,
     ...(imageDimensions(item.image) ?? {}),
@@ -146,10 +148,10 @@ export default async function ArticlePage({ params }: Props) {
       </header>
 
     <article className="reading">
-      {meta.cover && (
+      {pageCover && (
         <img
           className="art-cover"
-          src={meta.cover}
+          src={pageCover}
           alt={meta.title}
           width={coverDim?.width}
           height={coverDim?.height}

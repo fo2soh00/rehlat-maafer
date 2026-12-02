@@ -6,31 +6,18 @@ import { BLOG_CONFIG } from '@/lib/config'
 import { arabicDigits } from '@/lib/format'
 import HomeFilter from '@/components/HomeFilter'
 import Scroller   from '@/components/Scroller'
-import HeroGears  from '@/components/HeroGears'
+import TileArt    from '@/components/TileArt'
 import { Featured, Tile, ScrollCard, TextRow, Breaker } from '@/components/HomeCards'
 
-/** «Growth That Holds» → word-by-word reveal, last word in teal italic. The config string is not changed. */
-function HeroName({ text }: { text: string }) {
-  const words = text.split(/\s+/).filter(Boolean)
-  return (
-    <bdi dir="ltr">
-      {words.map((w, i) => {
-        const inner = <span className="wd"><span style={{ ['--i' as string]: i } as React.CSSProperties}>{w}</span></span>
-        return (
-          <span key={i}>
-            {i > 0 && ' '}
-            {i === words.length - 1 ? <em>{inner}</em> : inner}
-          </span>
-        )
-      })}
-    </bdi>
-  )
-}
-
-/** «بناء · قيادة · ذكاء اصطناعي» with the separators in gold. */
-function Tagline({ text }: { text: string }) {
-  const parts = text.split('·').map(p => p.trim())
-  return <>{parts.map((p, i) => <span key={i}>{i > 0 && <span className="sp" aria-hidden="true">·</span>}{p}</span>)}</>
+/**
+ * The hero quote: one article that has a `quote:` in its front matter, picked
+ * by build date, so each rebuild (one a day at most) may show a different one.
+ */
+function heroQuote(all: ArticleListItem[]): ArticleListItem | undefined {
+  const withQuote = all.filter(a => a.meta.quote).sort((x, y) => x.slug.localeCompare(y.slug))
+  if (withQuote.length === 0) return undefined
+  const day = Math.floor(Date.now() / 86_400_000)
+  return withQuote[day % withQuote.length]
 }
 
 const SERIES_KEY = 'ai-application'
@@ -44,6 +31,7 @@ const SERIES_KEY = 'ai-application'
  */
 export default function Home() {
   const all      = getAllArticles()
+  const hq       = heroQuote(all)
   const series   = SERIES[SERIES_KEY]
   const episodes = getSeriesEpisodes(SERIES_KEY)
   const essays   = all.filter(a => !a.meta.series)
@@ -87,12 +75,18 @@ export default function Home() {
   return (
     <div className="home" id="home">
       <section className="home-hero dark">
-        <div className="w hero-in">
-          <div>
-            <h1><HeroName text={BLOG_CONFIG.blogName} /></h1>
-            <p className="tagline"><Tagline text={BLOG_CONFIG.tagline} /></p>
+        <div className="hero-in">
+          <div className="hero-txt">
+            <h1>{BLOG_CONFIG.siteTitle}</h1>
+            <p className="tagline">{BLOG_CONFIG.tagline}</p>
+            {hq && (
+              <Link className="hq" href={`/articles/${hq.slug}/`}>
+                <span className="hq-t">{hq.meta.quote}</span>
+                <span className="hq-by">{BLOG_CONFIG.siteTitle} · اقرأ المقال <span aria-hidden="true">←</span></span>
+              </Link>
+            )}
           </div>
-          <HeroGears />
+          <div className="hero-art"><TileArt seed="home" cols={5} rows={3} /></div>
         </div>
       </section>
 

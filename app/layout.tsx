@@ -5,9 +5,7 @@ import './globals.css'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import Reveal from '@/components/Reveal'
-import { BLOG_CONFIG } from '@/lib/config'
-
-const SITE_TITLE = `${BLOG_CONFIG.blogName} — ${BLOG_CONFIG.siteTitle}`
+import { BLOG_CONFIG, SITE_TITLE } from '@/lib/config'
 
 // Self-hosted at build time by next/font — no runtime request to Google.
 // Readex Pro carries all Arabic text (titles 700, body 400, lede 500).
@@ -18,7 +16,7 @@ const readex = Readex_Pro({
   display:  'swap',
 })
 
-// Latin brand name only (topbar, home hero).
+// Latin display face (EP numbers, Latin accents).
 const dmSerif = DM_Serif_Display({
   subsets:  ['latin'],
   weight:   '400',
@@ -39,7 +37,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(BLOG_CONFIG.siteUrl),
   title: {
     default:  SITE_TITLE,
-    template: `%s — ${BLOG_CONFIG.siteTitle}`,
+    template: `%s · ${BLOG_CONFIG.siteTitle}`,
   },
   description: BLOG_CONFIG.tagline,
   alternates: { canonical: '/' },
@@ -47,7 +45,7 @@ export const metadata: Metadata = {
     type:        'website',
     locale:      'ar_SA',
     url:         '/',
-    siteName:    BLOG_CONFIG.blogName,
+    siteName:    BLOG_CONFIG.siteTitle,
     title:       SITE_TITLE,
     description: BLOG_CONFIG.tagline,
     images:      [{ url: '/og/default.jpg', width: 1200, height: 630 }],

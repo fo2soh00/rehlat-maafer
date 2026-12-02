@@ -89,12 +89,15 @@ const page    = await browser.newPage({
 
 for (const job of todo) {
   const html = tpl
-    .replace('{{BRAND}}',  esc(cfg.blogName))
+    .replace('{{BRAND}}',  'Build what lasts.')   // English tagline (same words as the LinkedIn banner); the Arabic name is the author line
     .replace('{{TITLE}}',  esc(job.title))
     .replace('{{AUTHOR}}', esc(cfg.siteTitle))
     .replace('{{ROLE}}',   esc(cfg.authorRole))
 
   await page.setContent(html, { waitUntil: 'networkidle' })
+  // Request every face explicitly: fonts.ready alone can resolve before the webfonts start loading (cards then fall back to Georgia/system Arabic).
+  await page.evaluate(() => Promise.all(['400 20px "Readex Pro"', '500 20px "Readex Pro"', '700 60px "Readex Pro"', '40px "DM Serif Display"'].map(f => document.fonts.load(f, document.body.innerText))))
+  await page.evaluate(() => document.fonts.ready)
   await page.evaluate(() => document.fonts.ready)
   await page.screenshot({ path: job.out, type: 'jpeg', quality: 86 })
 

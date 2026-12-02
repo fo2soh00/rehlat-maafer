@@ -3,8 +3,9 @@
 @tailwind utilities;
 
 /* ─────────────────────────────────────────────────────────────────────────
-   Growth That Holds — Gear Up theme
-   Source: mockups/blog-gear-up-mockup.html. Tokens mirror tailwind.config.js.
+   مصطفى فؤاد · ابنِ ما يدوم. Personal brand theme (tile art).
+   Source: mockups/personal-brand-mockup-v1.html §00; earlier base: Gear Up theme.
+   Tokens mirror tailwind.config.js.
    Contrast: on white, text is only ink / muted-light / teal / gold-deep.
    On black: frost / muted-dark / teal-bright / gold.
    ───────────────────────────────────────────────────────────────────────── */
@@ -12,10 +13,12 @@
   --black:#070909;
   --panel:#111515;
   --line-dark:#222828;
-  --frost:#E7EEEC;
-  --muted-dark:#86938F;
+  --frost:#F4F7F6;
+  --muted-dark:#B9C6C2;   /* muted-on-black: meta text on black */
   --white:#FFFFFF;
-  --mist:#F3F7F6;
+  --mist:#E7F3F0;
+  --deep:#0B2E29;
+  --mint:#9FD9CE;
   --line-light:#E0E7E5;
   --ink:#070909;
   --muted-light:#56635F;
@@ -63,6 +66,7 @@ main { display:block; }
 .w { max-width:1200px; margin:0 auto; padding-inline:var(--gut); }
 .dark { background:var(--black); color:var(--frost); }
 .mist { background:var(--mist); }
+.mist .lab { color:var(--ink); }   /* teal on mist is 4.47:1, so the label moves to ink (17.6:1) */
 .is-gone { display:none !important; }
 
 :focus-visible { outline:2px solid var(--teal); outline-offset:3px; }
@@ -75,7 +79,7 @@ main { display:block; }
 /* ── HEADER ─────────────────────────────────────────────────────────────── */
 .topbar { position:sticky; top:0; z-index:50; background:rgba(7,9,9,.86); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border-bottom:1px solid var(--line-dark); color:var(--frost); }
 .topbar .inner { max-width:1200px; margin:0 auto; padding:0 var(--gut); height:72px; display:flex; align-items:center; gap:28px; }
-.brand { display:flex; align-items:center; gap:10px; font-family:var(--brand); font-weight:400; font-size:23px; line-height:1; color:#fff; white-space:nowrap; }
+.brand { display:flex; align-items:center; gap:10px; font-family:var(--display); font-weight:600; font-size:20px; line-height:1; color:#fff; white-space:nowrap; }
 .brand .dot { width:9px; height:9px; border-radius:50%; background:linear-gradient(135deg,#F1DFAE,#B88F48); flex:0 0 auto; }
 .topbar nav { display:flex; gap:26px; margin-inline-start:auto; font-size:15px; }
 .topbar nav a { position:relative; padding:6px 0; color:var(--muted-dark); transition:color .25s; }
@@ -111,17 +115,17 @@ a.chip:hover { opacity:.75; }
 .hit:hover .more .ar { transform:translateX(-5px); }
 
 /* ── HOME HERO ──────────────────────────────────────────────────────────── */
-.home-hero { padding:clamp(64px,8vw,110px) 0 clamp(72px,9vw,120px); overflow:hidden; position:relative; }
-.home-hero .hero-in { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr); gap:40px; align-items:center; }
-.home-hero h1 { font-family:var(--brand); font-weight:400; font-size:clamp(48px,7vw,96px); line-height:1.02; letter-spacing:-.01em; color:#fff; text-align:right; }
-.home-hero h1 bdi { display:inline-block; }
-.home-hero h1 em { font-style:italic; color:var(--teal-bright); }
-.wd { display:inline-block; overflow:hidden; vertical-align:bottom; padding-bottom:.08em; }
-.wd > span { display:inline-block; }
-.home-hero h1 em .wd { padding-right:.14em; margin-right:-.14em; }
-.home-hero .tagline { font-size:clamp(20px,2vw,26px); color:var(--frost); margin-top:22px; font-weight:500; }
-.home-hero .tagline .sp { color:var(--gold); padding:0 .35em; }
-.hero-gears { width:100%; aspect-ratio:1/1; max-width:460px; justify-self:center; display:block; }
+.home-hero { overflow:hidden; position:relative; }
+.home-hero .hero-in { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); height:clamp(280px,26vw,330px); }
+.hero-txt { display:flex; flex-direction:column; justify-content:center; padding-block:28px; padding-inline:max(var(--gut),calc((100vw - 1200px) / 2 + var(--gut))) var(--gut); min-width:0; }
+.home-hero h1 { font-family:var(--display); font-weight:700; font-size:clamp(34px,3.6vw,46px); line-height:1.2; color:var(--frost); }
+.home-hero .tagline { font-size:clamp(19px,1.8vw,23px); font-weight:600; color:var(--teal-bright); margin-top:8px; line-height:1.5; }
+.hq { display:block; margin-top:18px; padding-inline-start:14px; border-inline-start:3px solid var(--gold); max-width:42ch; transition:border-color .25s; }
+.hq-t { display:block; font-size:17px; font-weight:700; line-height:1.65; color:var(--frost); }
+.hq-by { display:block; font-size:13px; font-weight:500; margin-top:4px; color:var(--muted-dark); }
+.hq:hover .hq-by { color:var(--frost); }
+.hero-art { min-width:0; overflow:hidden; }
+.hero-art svg { width:100%; height:100%; display:block; }
 
 /* ── FILTER ROW (home) ──────────────────────────────────────────────────── */
 .hf { position:sticky; top:var(--topbar-h,72px); z-index:40; background:rgba(255,255,255,.92); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); border-bottom:1px solid var(--line-light); }
@@ -156,6 +160,18 @@ a.chip:hover { opacity:.75; }
 .cv-img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:-2; background:var(--panel); }
 .cv-photo::before { background:linear-gradient(to top,rgba(7,9,9,.88) 0,rgba(7,9,9,.55) 38%,rgba(7,9,9,.12) 70%,rgba(7,9,9,.3) 100%); }
 .cv-photo .cv-pill { background:rgba(7,9,9,.6); }
+/* tile covers (personal-brand mockup §00): a strip of tiles on top, the title on black below */
+.cv.cv-tiles { padding:0; justify-content:flex-start; aspect-ratio:auto; min-height:0; background:var(--black); }
+.cv-tiles::before { display:none; }
+.cv-art { width:100%; overflow:hidden; }
+.cv-art svg { width:100%; height:100%; display:block; }
+.cv-art .ico { position:static; width:100%; height:100%; top:auto; left:auto; z-index:auto; }
+.cv-art .ico .ln-d { stroke:var(--mint); }
+.cv-body { flex:1; display:flex; flex-direction:column; gap:12px; padding:16px 18px 20px; }
+.cv-tiles .cv-top { position:static; align-self:flex-start; }
+.cv-tiles .cv-pill { color:var(--teal-bright); background:transparent; border-color:rgba(45,187,166,.4); }
+.cv-tiles .cv-title { max-width:none; margin-top:auto; color:var(--frost); }
+.cv-xl.cv-tiles .cv-body { padding:24px 28px 30px; gap:16px; }
 
 /* ── TOPIC ICONS ────────────────────────────────────────────────────────── */
 .ico .ln, .ico .ln-d { fill:none; stroke:#2DBBA6; stroke-width:3.2; stroke-linecap:round; stroke-linejoin:round; }
@@ -369,10 +385,13 @@ a.chip:hover { opacity:.75; }
 
 /* ── RESPONSIVE ─────────────────────────────────────────────────────────── */
 @media (max-width:760px) {
-  .home-hero .hero-in { grid-template-columns:minmax(0,1fr); gap:8px; }
-  .hero-gears { max-width:280px; order:-1; margin-bottom:-10px; }
+  .home-hero .hero-in { grid-template-columns:minmax(0,1fr); height:auto; }
+  .hero-art { order:-1; height:160px; }
+  .hero-txt { padding:22px var(--gut) 30px; }
   .feat { grid-template-columns:minmax(0,1fr); }
   .feat .cv { min-height:260px; padding:22px; }
+  .feat .cv.cv-tiles { min-height:0; padding:0; }
+  .cv.cv-tiles { padding:0; }
   .grid2, .adjacent { grid-template-columns:minmax(0,1fr); }
   .adj-prev, .adj-next { grid-column:1; }
   .sc-head { flex-direction:column; align-items:flex-start; }
@@ -404,15 +423,15 @@ a.chip:hover { opacity:.75; }
   html { scroll-behavior:smooth; }
 
   @keyframes dotpop { 0% { transform:scale(0); } 60% { transform:scale(1.5); box-shadow:0 0 14px 4px rgba(201,168,106,.55); } 100% { transform:scale(1); box-shadow:0 0 0 0 rgba(201,168,106,0); } }
-  @keyframes wdup { from { transform:translateY(105%); } to { transform:none; } }
   @keyframes fadeup { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:none; } }
   @keyframes cardin { from { opacity:0; transform:translateY(12px) scale(.98); } to { opacity:1; transform:none; } }
   @keyframes dotpulse { 50% { transform:scale(1.45); } }
   @keyframes lift { 50% { transform:translateY(-4px); } }
 
   .brand .dot { animation:dotpop .9s var(--ease) .5s both; }
-  .wd > span { animation:wdup .6s var(--ease) both; animation-delay:calc(.2s + var(--i,0) * 140ms); }
-  .home-hero .tagline { animation:fadeup .7s var(--ease) .75s both; }
+  .home-hero h1 { animation:fadeup .6s var(--ease) .1s both; }
+  .home-hero .tagline { animation:fadeup .6s var(--ease) .3s both; }
+  .home-hero .hq { animation:fadeup .7s var(--ease) .5s both; }
   .art-head .fade { animation:fadeup .7s var(--ease) both; animation-delay:var(--d,0s); }
 
   /* scroll reveal */
