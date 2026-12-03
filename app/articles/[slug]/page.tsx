@@ -91,8 +91,8 @@ export default async function ArticlePage({ params }: Props) {
   const episodes    = seriesEntry ? getSeriesEpisodes(seriesKey!) : []
 
   // Reserve the box for the cover and every carousel slide before they load.
-  // Series episodes no longer show their old (blue) cover images; in-body images are untouched.
-  const pageCover = meta.series ? undefined : meta.cover
+  // Every article with a cover shows it at the top (series covers were redrawn in the brand colours).
+  const pageCover = meta.cover
   const coverDim = pageCover ? imageDimensions(pageCover) : null
   const gallery  = meta.gallery?.map(item => ({
     ...item,
